@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWASTH PARKING - Checkout</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+    <style>
+        .rating {
+            font-size: 30px;
+        }
+
+        .rating i {
+            cursor: pointer;
+            color: gold;
+        }
+
+        .rating i.active,
+        .rating i.active~i {
+            color: gold;
+        }
+
+        .card-summary {
+            background: #ffffff;
+            border-left: 5px solid #0d6efd;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-flex flex-column min-vh-100" style="background-color: #f8f9fa;">
+
+        <div class="container my-4">
+            <div class="row justify-content-center align-items-center mb-4">
+                <div class="col-1">
+                    <a href="bookings" class="text-decoration-none text-primary fs-3">
+                        <i class="fa-solid fa-circle-arrow-left"></i>
+                    </a>
+                </div>
+                <div class="col-11">
+                    <h3 class="text-center text-primary fw-bold">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Parking Exit Checkout
+                    </h3>
+                </div>
+            </div>
+
+            <form action="savetransaction" method="post" id="savetransactionform">
+                <div class="row justify-content-center">
+                    <div class="col-md-11">
+                        <div class="card shadow-sm border-0 rounded-3 p-4">
+
+                            <h5 class="text-primary border-bottom pb-2 mb-4"><i class="fa-solid fa-user"></i> Your Details</h5>
+                            <div class="row g-3 mb-5">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Full Name</label>
+                                    <input name="fullname" type="text" class="form-control bg-light" value="{{session['username']}}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input name="email" type="email" class="form-control bg-light" value="{{session['user']}}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Phone</label>
+                                    <input name="phone" type="text" class="form-control bg-light" value="{{session['userphone']}}" readonly>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-capitalize">{{session['usertype']}}</label>
+                                    <input name="number" type="text" class="form-control bg-light text-uppercase" value="{{session['usernumber']}}" readonly>
+                                </div>
+                            </div>
+
+                            <h5 class="text-primary border-bottom pb-2 mb-3"><i class="fa-solid fa-clock"></i> Parking Summary</h5>
+                            <div class="card card-summary mb-5 shadow-sm">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-4 border-end">
+                                            <p class="text-muted mb-1">Entry Time</p>
+                                            <p class="fw-bold">{{starttime}}</p>
+                                        </div>
+                                        <div class="col-md-4 border-end">
+                                            <p class="text-muted mb-1">Exit Time (Now)</p>
+                                            <p class="fw-bold">{{endtime}}</p>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <p class="text-muted mb-1">Total Minutes</p>
+                                            <p class="fw-bold">{{totalminutes}} mins</p>
+                                        </div>
+                                    </div>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="h5">Total Amount: </span>
+                                            <span class="h4 text-success fw-bold">₹ {{result}}</span>
+                                            <small class="text-muted d-block">(Rate: ₹0.02 / minute)</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <label class="fw-bold d-block">Rate our Service:</label>
+                                            <div class="rating d-inline-block" id="rating">
+                                                <i class="fa-regular fa-star" data-rating="1"></i>
+                                                <i class="fa-regular fa-star" data-rating="2"></i>
+                                                <i class="fa-regular fa-star" data-rating="3"></i>
+                                                <i class="fa-regular fa-star" data-rating="4"></i>
+                                                <i class="fa-regular fa-star" data-rating="5"></i>
+                                            </div>
+                                            <input type="hidden" name="totalrating" id="totalrating" value="0">
+                                            <p class="ratingText small text-primary fw-bold"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="totalamount" value="{{result}}">
+                            <input type="hidden" name="totalminutes" value="{{totalminutes}}">
+                            <input type="hidden" name="endtime" value="{{endtime}}">
+                            <input type="hidden" name="uid" value="{{uid}}">
+
+                            <h5 class="text-primary border-bottom pb-2 mb-4"><i class="fa-solid fa-credit-card"></i> Payment Details</h5>
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="nameoncard" class="form-label fw-semibold">Name On Card</label>
+                                        <input id="nameoncard" name="nameoncard" type="text" class="form-control" placeholder="John Doe" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="cardnumber" class="form-label fw-semibold">Card Number</label>
+                                        <input id="cardnumber" name="cardnumber" type="text" class="form-control" placeholder="xxxx xxxx xxxx xxxx" maxlength="19" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <label for="cvvcvc" class="form-label fw-semibold">CVV</label>
+                                            <input id="cvvcvc" name="cvvcvc" type="password" class="form-control" placeholder="123" maxlength="4" required>
+                                        </div>
+                                        <div class="col-6">
+                                            <label for="expiration" class="form-label fw-semibold">Expiration</label>
+                                            <input id="expiration" name="expiration" type="month" class="form-control" min="{{nowdate}}" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-center">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/349/349221.png" alt="Card Types" style="width: 200px; opacity: 0.7;">
+                                    <p class="text-muted small mt-2">Secure SSL Encrypted Payment</p>
+                                </div>
+                            </div>
+
+                            <div class="row mt-5">
+                                <div class="col-md-6">
+                                    <button type="reset" class="btn btn-outline-danger w-100 py-2">Clear Form</button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button type="submit" class="btn btn-success w-100 py-2 fw-bold">Confirm & Pay ₹{{result}}</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+
+    <script>
+        $(function() {
+            // Star Rating Logic
+            $('.rating i').click(function() {
+                var rating = $(this).data('rating');
+                $('#totalrating').val(rating);
+                $('.rating i').removeClass('fa-solid').addClass('fa-regular');
+                $(this).prevAll().addBack().removeClass('fa-regular').addClass('fa-solid');
+
+                var texts = ["", "Very Poor", "Poor", "Fair", "Good", "Excellent"];
+                $('.ratingText').text("( " + texts[rating] + " )");
+            });
+
+            // Card Number Auto-Spacing
+            $('#cardnumber').on('input', function (e) {
+                var target = e.target, position = target.selectionEnd;
+                var value = target.value.replace(/\D/g, '');
+                var newVal = '';
+                for (var i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) newVal += ' ';
+                    newVal += value[i];
+                }
+                target.value = newVal;
+            });
+
+            // Validation on Submit
+            $("#savetransactionform").on("submit", function(e) {
+                if ($('#totalrating').val() == "0") {
+                    alert("Please provide a rating before paying.");
+                    e.preventDefault();
+                    return;
+                }
+
+                if ($('#cardnumber').val().length < 15) {
+                    alert("Please enter a valid card number.");
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

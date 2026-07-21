@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SWASTH PARKING - User Register</title>
+
+
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.css" />
+
+
+</head>
+
+<body>
+
+    <div class="min-vh-100 d-flex flex-column bg-cover">
+
+        {% if exists %}
+        <div class="position-fixed top-0 toastae start-50 translate-middle-x p-3" style="z-index: 11">
+            <div id="liveToast1" class="toast bg-danger bg-opacity-75 hide" role="alert" aria-live="assertive"
+                aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body ms-auto text-white">
+                        User Already Exists !
+                    </div>
+                    <button type="button" class="btn-close shadow-none btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="position-fixed top-0 toastae start-50 translate-middle-x p-3" style="z-index: 11">
+            <div id="liveToast" class="toast bg-danger bg-opacity-75 hide" role="alert" aria-live="assertive"
+                aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body ms-auto text-white">
+                        Registration Failed !
+                    </div>
+                    <button type="button" class="btn-close shadow-none btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if success %}
+        <div class="position-fixed top-0 toastae start-50 translate-middle-x p-3" style="z-index: 11">
+            <div id="liveToast" class="toast bg-success bg-opacity-75 hide" role="alert" aria-live="assertive"
+                aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body ms-auto text-white">
+                        Registration Successfull !
+                    </div>
+                    <button type="button" class="btn-close shadow-none btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+
+        <div class="container py-5 my-auto">
+            <div class="row d-flex justify-content-center align-items-center">
+                <div class="col-md-12">
+                    <div class="card rounded text-black border-primary shadow-sm">
+
+                        <div class="row g-0">
+
+
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="card-body p-md-5 py-4 mx-md-4 mx-2">
+
+                                    <div class="text-center">
+                                        <!-- <img src="../images/user.png" width="80" alt="logo"> -->
+                                        <h4 class="mt-4 mb-5 text-decoration-underline link-offset-2 text-primary">User Register</h4>
+                                    </div>
+
+
+                                    <form method="post"  id="userregisterform">
+
+
+                                        <div class="input-group mb-4 position-relative">
+                                            <span class="input-group-text border-primary" id="basic-name"><i
+                                                    class="fa-solid fa-user"></i></span>
+                                            <input type="text" name="name" id="name" class="form-control shadow-none border-primary"
+                                                placeholder="Name" aria-label="name" aria-describedby="basic-name">
+                                            <div class="invalid-tooltip rounded-3 ">
+                                                * Enter Name
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group mb-4 position-relative">
+                                            <span class="input-group-text border-primary" id="basic-email"><i
+                                                    class="fa-solid fa-at"></i></span>
+                                            <input type="text" name="email" id="email" class="form-control shadow-none border-primary"
+                                                placeholder="Email" aria-label="Email" aria-describedby="basic-email">
+                                            <div class="invalid-tooltip rounded-3 alertemail">
+                                                * Enter Valid Email
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group mb-4 position-relative">
+                                            <span class="input-group-text border-primary" id="basic-password"><i
+                                                    class="fa-solid fa-key"></i></span>
+                                            <input type="password" name="password" id="password"
+                                                class="form-control shadow-none border-primary" placeholder="Password"
+                                                aria-label="Password" aria-describedby="basic-password">
+                                            <div class="invalid-tooltip rounded-3 ">
+                                                * Enter Password
+                                            </div>
+                                        </div>
+
+
+                                        <div class="input-group mb-4 position-relative">
+                                            <span class="input-group-text border-primary" id="basic-phone"><i
+                                                    class="fa-solid fa-phone"></i></span>
+                                            <input type="text" name="phone" id="phone" class="form-control shadow-none border-primary"
+                                                placeholder="Phone" aria-label="Phone" aria-describedby="basic-phone">
+                                            <div class="invalid-tooltip rounded-3 alertphone">
+                                                * Enter Valid Phone
+                                            </div>
+                                        </div>
+
+
+                                        <div class="mb-4 position-relative">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input border-dark-subtle shadow-none border-primary"
+                                                    type="radio" name="type" id="vehicleno" value="vehicle no" checked>
+                                                <label class="form-check-label" for="vehicleno">Vehicle No</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input border-dark-subtle shadow-none border-primary"
+                                                    type="radio" name="type" id="driverno" value="driver no">
+                                                <label class="form-check-label" for="driverno">Driver License No</label>
+                                            </div>
+                                            <div class="invalid-tooltip rounded-3">
+                                                * Select Vehicle No / Driver License No
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group mb-4 position-relative">
+                                            <span class="input-group-text border-primary" id="basic-vhnodlno"><i
+                                                    class="fa-regular fa-id-card"></i></span>
+                                            <input type="text" name="vhnodlno" id="vhnodlno"
+                                                class="form-control shadow-none border-primary"
+                                                placeholder="Enter Vehicle No / Driver License No">
+                                            <div class="invalid-tooltip rounded-3 alertuni">
+                                                * Enter Valid Vehicle No / Driver License No
+                                            </div>
+                                        </div>
+
+                                        <div class="text-center pt-1 pb-1">
+                                            <button name="saveuser" class="btn btn-outline-primary w-100 shadow-none"
+                                                type="submit">Submit
+                                            </button>
+                                        </div>
+
+                                        <div class="text-center gap-2 pt-4">
+                                            <a href="/"
+                                                class="text-decoration-none btn btn-sm rounded-2 btn-primary ">
+                                                <i class="fa-solid fa-house text-white"></i>
+                                            </a>
+                                            |
+                                            <div class="d-inline">
+                                                Already have an account?
+                                                <a href="ulogin"
+                                                    class="text-decoration-none text-white shadow-none rounded-2 btn btn-sm btn-primary ">
+                                                    Login
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                    </form>
+
+
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-6 d-none d-md-flex ">
+                                <!-- <div class="text-white px-3 py-4 p-md-5 mx-md-4">
+                                    <div class="text-center">
+                                        <div class="display-4 fw-bold">
+                                            <i class="fa-solid fa-briefcase"></i> WORKER
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <img src="/static/images/auth.jpg" class="img-fluid" style="object-fit: cover;" alt="">
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+
+</body>
+
+<script>
+    $(function () {
+
+        $('.toast').toast('show');
+
+
+        $("#userregisterform").on("submit", function (e) {
+            debugger;
+
+            var email = $("#email").val()
+            var password = $("#password").val()
+            var name = $("#name").val()
+            var phone = $("#phone").val()
+
+
+            var vhnodlno = $("#vhnodlno").val()
+
+            var testemail = new RegExp("[a-z0-9]+@[a-z]+\.[a-z]{2,3}");
+            var testphone = new RegExp("^[6-9][0-9]{9}$");
+            var testaadhar = new RegExp("^[2-9]{1}[0-9]{3}[0-9]{4}[0-9]{4}$");
+            var vhnotest = new RegExp('^[A-Z]{2}\\d{2}[A-Z]{1,2}\\d{4}$');
+            var dlnotest = new RegExp('^[0-9]{11}$');
+
+            if (email != "") {
+                if (!testemail.test(email)) {
+                    $(".alertemail").text("* Enter Valid Email");
+                    $("#email").addClass("is-invalid");
+                    e.preventDefault();
+                } else {
+                    $("#email").removeClass("is-invalid");
+                }
+            } else {
+                $(".alertemail").text("* Enter Email");
+                $("#email").addClass("is-invalid");
+                e.preventDefault();
+            }
+
+            if (phone != "") {
+                if (!testphone.test(phone)) {
+                    $(".alertphone").text("* Enter Valid Phone");
+                    $("#phone").addClass("is-invalid");
+                    e.preventDefault();
+
+                } else {
+                    $("#phone").removeClass("is-invalid");
+                }
+            } else {
+                $(".alertphone").text("* Enter Phone");
+                $("#phone").addClass("is-invalid");
+                e.preventDefault();
+            }
+
+            if (vhnodlno != "") {
+                if (vhnotest.test(vhnodlno) || dlnotest.test(vhnodlno)) {
+                    $("#vhnodlno").removeClass("is-invalid");
+                }
+                else {
+                    $(".alertuni").text("* Enter Valid Vehicle No / Driver License No");
+                    $("#vhnodlno").addClass("is-invalid");
+                    e.preventDefault();
+                }
+            } else {
+                $(".alertuni").text("* Enter Vehicle No / Driver License No");
+                $("#vhnodlno").addClass("is-invalid");
+                e.preventDefault();
+            }
+
+
+            if (password != "") {
+                $("#password").removeClass("is-invalid");
+            } else {
+                $("#password").addClass("is-invalid");
+                e.preventDefault();
+            }
+
+            if (name != "") {
+                $("#name").removeClass("is-invalid");
+            } else {
+                $("#name").addClass("is-invalid");
+                e.preventDefault();
+            }
+
+        })
+
+        $("input,textarea,select").on("keydown change", function () {
+            $(this).removeClass("is-invalid")
+        })
+
+    })
+</script>
+
+</html>

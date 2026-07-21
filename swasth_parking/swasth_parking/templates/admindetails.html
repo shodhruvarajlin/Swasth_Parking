@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWASTH PARKING - Admin</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.css" />
+    <style>
+        .form-control {
+            box-shadow: none !important;
+        }
+
+        .form-select {
+            box-shadow: none !important;
+        }
+
+        .pagination .page-link {
+            border: none !important;
+        }
+
+        /* .page-link.active,
+        .active>.page-link {
+            background-color: #8cc53d !important;
+            color: white !important;
+        } */
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex flex-column bg-white min-vh-100">
+
+
+        <nav class="navbar navbar-expand-lg bg-primary border-primary -emphasis border-bottom">
+            <div class="container-fluid mx-5">
+              <a class="navbar-brand text-white fw-bold fs-5" href="#">
+                <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+              <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars text-white"></i>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+
+                  <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" aria-current="page" href="addspace">
+
+                      Add Space</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" aria-current="page" href="allspaces">
+                      All Spaces</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" aria-current="page" href="allbookings">
+
+                      All Bookings</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" aria-current="page" href="allusers">
+
+                      All users</a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a class="nav-link text-white fw-bold" href="alogout">
+
+                      Logout</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+
+
+
+
+        <!-- dhsuyfbwqqizyonx -->
+
+        <div class="container flex-fill d-flex flex-column my-2">
+
+
+            <div class="my-5 d-flex justify-content-between">
+                <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline flex-grow-1 flex-md-grow-0">
+                    Transaction
+                </h3>
+                <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline flex-grow-1 flex-md-grow-0">
+                    <a href="allbookings" class="text-decoration-none text-primary-emphasis">
+                        <i class="fa-solid fa-circle-arrow-left"></i>
+                    </a>
+                </h3>
+            </div>
+
+            <div class="row justify-content-center mb-3 mt-2">
+
+
+                <div class="col-md-12">
+
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered" id="spacestable">
+                            <thead class="table-primary text-white">
+                                <tr class="align-middle text-nowrap">
+                                    <th class="text-nowrap  text-center">Total Minutes</th>
+                                    <th class="text-nowrap  text-center">Total Amount</th>
+                                    <th class="text-nowrap  text-center">Name On Card</th>
+                                    <th class="text-nowrap  text-center">Card Number</th>
+                                    <th class="text-nowrap  text-center">CVV/ CVC</th>
+                                    <th class="text-nowrap  text-center">Expiration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+
+                                <tr class="align-middle text-center text-nowrap">
+                                    <td>
+                                        {{ data[0][5] }}
+                                    </td>
+                                    <td>
+                                        {{ data[0][6] }}
+                                    </td>
+                                    <td>
+                                        {{ data[0][7] }}
+                                    </td>
+                                    <td>
+                                        {{ data[0][8] }}
+                                    </td>
+                                    <td>
+                                        {{ data[0][9] }}
+                                    </td>
+                                    <td>
+                                        {{ data[0][10] }}
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+
+
+    <script>
+        $(function () {
+            debugger
+
+            $('#times').prop('disabled', true);
+
+
+            $("#spacestable").DataTable({
+                lengthMenu: [
+                    [5, 10, 25, 50, -1],
+                    [5, 10, 25, 50, 'All'],
+                ],
+            });
+
+            $('.toast').toast('show');
+
+
+
+
+            $("input,textarea,select").on("keydown change", function () {
+                $(this).removeClass("is-invalid")
+            })
+
+            $("#reset").on("click", function () {
+                $("input,textarea,select").removeClass("is-invalid")
+            })
+
+        })
+    </script>
+</body>
+
+</html>
+
+<?php
+}
+?>

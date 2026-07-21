@@ -1,0 +1,16 @@
+<div class="container mt-5">
+    <h3 class="mb-4 text-primary">Choose Parking Location</h3>
+    <div class="row g-4">
+        {% for loc in locations %}
+        <div class="col-md-4">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body text-center">
+                    <i class="fa-solid fa-location-dot fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">{{ loc.location }}</h5>
+                    <a href="/view_slots/{{ loc.location }}" class="btn btn-primary w-100">Select Location</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWASTH PARKING - All Spaces</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.css" />
+    <style>
+        .form-control, .form-select { box-shadow: none !important; }
+        .table img { object-fit: cover; border-radius: 5px; }
+        .status-badge { font-size: 0.8rem; padding: 0.4em 0.8em; }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex flex-column bg-white min-vh-100">
+
+        <nav class="navbar navbar-expand-lg bg-primary border-primary border-bottom">
+            <div class="container-fluid mx-5">
+                <a class="navbar-brand text-white fw-bold fs-5" href="#">
+                    <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+                <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+                    <i class="fa-solid fa-bars text-white"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                        <li class="nav-item"><a class="nav-link text-white fw-bold" href="addspace">Add Space</a></li>
+                        <li class="nav-item"><a class="nav-link text-white fw-bold text-decoration-underline link-offset-2 active" href="allspaces">All Spaces</a></li>
+                        <li class="nav-item"><a class="nav-link text-white fw-bold" href="allbookings">All Bookings</a></li>
+                        <li class="nav-item"><a class="nav-link text-white fw-bold" href="allusers">All users</a></li>
+                        <li class="nav-item"><a class="nav-link text-white fw-bold" href="searchuser">Search User</a></li>
+                        <li class="nav-item"><a class="nav-link text-white fw-bold" href="alogout">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 11">
+            {% with messages = get_flashed_messages() %}
+                {% if 'failed' in messages %}
+                <div class="toast bg-danger bg-opacity-75 text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">Deleting Space Failed!</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+                {% endif %}
+                {% if 'success' in messages %}
+                <div class="toast bg-success bg-opacity-75 text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">Space Deleted Successfully!</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <div class="container flex-fill d-flex flex-column my-2">
+            <div class="my-5 d-flex justify-content-between align-items-center">
+                <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline">Manage All Parking Spaces</h3>
+                <a href="addspace" class="btn btn-primary shadow-none"><i class="fa-solid fa-plus"></i> Add New Space</a>
+            </div>
+
+            <form action="deletespace" method="post" id="deletespaceform"></form>
+
+            <div class="row justify-content-center mb-3 mt-2">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-hover border" id="workertable">
+                            <thead class="table-primary">
+                                <tr class="align-middle">
+                                    <th>Slot Info</th>
+                                    <th>Location</th>
+                                    <th>Vehicle Details</th>
+                                    <th class="text-center">Image</th>
+                                    <th class="text-center">Rating</th>
+                                    <th class="text-center">Status</th>
+                                    <th class="text-center" data-orderable="false">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if data %}
+                                {% for i in data %}
+                                <tr class="align-middle">
+                                    <td>
+                                        <span class="fw-bold text-primary">Slot #{{i[4]}}</span>
+                                    </td>
+                                    <td class="text-capitalize">
+                                        <i class="fa-solid fa-location-dot text-danger me-1"></i> {{i[8]}}
+                                    </td>
+                                    <td class="text-capitalize">
+                                        <small class="d-block text-muted">{{i[2]}}</small>
+                                        <span>{{i[3]}}</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="../static/docs/{{i[9]}}" target="_blank">
+                                            <img src="../static/docs/{{i[9]}}" width="45" height="45" alt="Slot Image" onerror="this.src='https://via.placeholder.com/45'">
+                                        </a>
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        {% if i[10]|int > 0 %}
+                                            {% for star in range(i[10]|int) %}
+                                            <i class="fa-solid fa-star text-warning" style="font-size: 0.75rem;"></i>
+                                            {% endfor %}
+                                        {% else %}
+                                            <span class="text-muted small">No Ratings</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        {% if i[11] == True or i[11] == 'parked' %}
+                                            <span class="badge bg-danger status-badge">Occupied</span>
+                                        {% else %}
+                                            <span class="badge bg-success status-badge">Available</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm shadow-none"
+                                                name="butdel" form="deletespaceform" value="{{i[1]}}"
+                                                onclick="return confirm('Are you sure you want to delete this space?')">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(function() {
+            $("#workertable").DataTable({
+                "order": [[ 0, "asc" ]], // Order by Slot Info by default
+                lengthMenu: [
+                    [10, 25, 50, -1],
+                    [10, 25, 50, 'All'],
+                ],
+                language: {
+                    searchPlaceholder: "Search slots or locations..."
+                }
+            });
+
+            $('.toast').toast('show');
+        });
+    </script>
+</body>
+</html>

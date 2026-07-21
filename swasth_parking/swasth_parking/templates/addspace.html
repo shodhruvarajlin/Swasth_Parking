@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWASTH PARKING - Admin</title>
+  <link rel="stylesheet" href="/static/css/bootstrap.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+  <style>
+    /* Highlighting the logic: Slot + Location */
+    .logic-alert {
+      background-color: #e7f1ff;
+      border-left: 5px solid #0d6efd;
+      padding: 10px;
+      font-size: 0.9rem;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="d-flex flex-column bg-white min-vh-100">
+
+    <nav class="navbar navbar-expand-lg bg-primary border-primary border-bottom">
+      <div class="container-fluid mx-5">
+        <a class="navbar-brand text-white fw-bold fs-5" href="#">
+          <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+        <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <i class="fa-solid fa-bars text-white"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item"><a class="nav-link text-decoration-underline link-offset-2 active text-white fw-bold" href="addspace">Add Space</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="allspaces">All Spaces</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="allbookings">All Bookings</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="allusers">All users</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="alogout">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 11">
+      {% with messages = get_flashed_messages() %}
+        {% if 'exists' in messages %}
+          <div class="toast border-0 bg-danger bg-opacity-75 mb-2" role="alert">
+            <div class="d-flex">
+              <div class="toast-body text-white">
+                <i class="fa-solid fa-circle-exclamation"></i> Error: This Slot Number already exists in this Location!
+              </div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+          </div>
+        {% endif %}
+        {% if 'success' in messages %}
+          <div class="toast border-0 bg-success bg-opacity-75 mb-2" role="alert">
+            <div class="d-flex">
+              <div class="toast-body text-white">
+                <i class="fa-solid fa-circle-check"></i> New space added successfully!
+              </div>
+              <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+          </div>
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <div class="container flex-fill d-flex flex-column my-2">
+      <div class="my-5">
+        <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline">Add Parking Space</h3>
+        <div class="logic-alert mt-3">
+          <strong>Tip:</strong> You can reuse Slot Numbers (e.g., "101") as long as the <strong>Location/Area</strong> is different.
+        </div>
+      </div>
+
+      <div class="row justify-content-center mb-3 mt-2">
+        <div class="col-md-12">
+          <form action="savespace" method="post" id="savespaceform" autocomplete="off" enctype="multipart/form-data">
+            <div class="row justify-content-around gy-4 gx-5">
+
+              <div class="col-md-6 position-relative">
+                <label for="slotno" class="form-label fw-bold">Slot Number:</label>
+                <input type="number" name="slotno" id="slotno" class="form-control shadow-none border-primary-subtle" placeholder="e.g. 01" required>
+                <small class="text-muted">Numeric identifier for the slot.</small>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="location" class="form-label fw-bold">Location / Area Name:</label>
+                <input type="text" name="location" id="location" class="form-control shadow-none border-primary-subtle" placeholder="e.g. Block A, Basement-1" required>
+                <small class="text-muted">Unique area to allow duplicate slot IDs elsewhere.</small>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="type" class="form-label fw-bold">Level Type:</label>
+                <select name="type" id="type" class="form-control shadow-none border-primary-subtle" required>
+                  <option value="">Select Level</option>
+                  <option value="ground level">Ground Level</option>
+                  <option value="basement level">Basement Level</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="size" class="form-label fw-bold">Vehicle Size:</label>
+                <select name="size" id="size" class="form-control shadow-none border-primary-subtle" required>
+                  <option value="">Select Size</option>
+                  <option value="two wheeler">Two Wheeler</option>
+                  <option value="four wheeler">Four Wheeler</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="duration" class="form-label fw-bold">Availability Duration:</label>
+                <select name="duration" id="duration" class="form-control shadow-none border-primary-subtle" required>
+                  <option value="">Select Duration</option>
+                  <option value="24">24 Hours (Full Day)</option>
+                  <option value="custom">Specific Hours (Custom)</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="image" class="form-label fw-bold">Space Image:</label>
+                <input type="file" name="image" id="image" class="form-control shadow-none border-primary-subtle">
+              </div>
+
+              <div class="col-md-12" id="timeFields" style="display: none;">
+                <div class="card bg-light border-primary-subtle shadow-sm">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-6 position-relative">
+                        <label for="starttime" class="form-label fw-bold">Active From:</label>
+                        <input type="time" name="starttime" id="starttime" class="form-control shadow-none border-primary-subtle">
+                      </div>
+                      <div class="col-md-6 position-relative">
+                        <label for="endtime" class="form-label fw-bold">Active Until:</label>
+                        <input type="time" name="endtime" id="endtime" class="form-control shadow-none border-primary-subtle">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mt-4">
+                <button type="reset" id="reset" class="btn btn-outline-danger shadow-none w-100">Reset Form</button>
+              </div>
+
+              <div class="col-md-6 mt-4">
+                <button type="submit" class="btn btn-primary shadow-none w-100 py-2 fw-bold">Save Parking Space</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/jquery.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+  <script>
+    $(function() {
+      // Show Toasts
+      $('.toast').toast({ autohide: true, delay: 5000 }).toast('show');
+
+      // Duration Toggle Logic
+      $("#duration").on("change", function() {
+        if ($(this).val() === "custom") {
+          $("#timeFields").slideDown();
+          $("#starttime, #endtime").attr("required", true);
+        } else {
+          $("#timeFields").slideUp();
+          $("#starttime, #endtime").removeAttr("required").val("");
+        }
+      });
+
+      // Form Validation
+      $("#savespaceform").on("submit", function(e) {
+        let isValid = true;
+
+        // Check all required inputs
+        $(this).find("[required]").each(function() {
+          if ($(this).val() === "" || $(this).val() === null) {
+            $(this).addClass("is-invalid");
+            isValid = false;
+          } else {
+            $(this).removeClass("is-invalid");
+          }
+        });
+
+        if (!isValid) {
+          e.preventDefault();
+          window.scrollTo(0, 0); // Scroll to top to see error fields
+        }
+      });
+
+      // Clean validation state on user input
+      $("input, select").on("input change", function() {
+        $(this).removeClass("is-invalid");
+      });
+
+      // Handle Reset
+      $("#reset").on("click", function() {
+        $("#timeFields").hide();
+        $("input, select").removeClass("is-invalid");
+      });
+    });
+  </script>
+</body>
+</html>

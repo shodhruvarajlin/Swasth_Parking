@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWASTH PARKING - User</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.css" />
+    <style>
+        .form-control {
+            box-shadow: none !important;
+        }
+
+        .form-select {
+            box-shadow: none !important;
+        }
+
+        .pagination .page-link {
+            border: none !important;
+        }
+
+        /* .page-link.active,
+        .active>.page-link {
+            background-color: #8cc53d !important;
+            color: white !important;
+        } */
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex flex-column bg-white min-vh-100">
+
+        <nav class="navbar navbar-expand-lg bg-primary border-primary -emphasis border-bottom">
+            <div class="container-fluid mx-5">
+                <a class="navbar-brand text-white fw-bold fs-4" href="#">
+                    <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+                <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars text-white"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-bold" aria-current="page" href="profile">
+
+                                Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-bold text-decoration-underline link-offset-2 active" aria-current="page" href="spaces">
+
+                                Spaces</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-bold" aria-current="page" href="bookings">
+
+                                Bookings</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-bold" href="ulogout">
+
+                                Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+
+        {% if 'failed' in get_flashed_messages() %}
+            <div class="position-fixed top-0 toastae start-50 translate-middle-x p-3" style="z-index: 11">
+                <div id="liveToast" class="toast bg-danger bg-opacity-75 hide" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body ms-auto text-white">
+                            Booking Failed !
+                        </div>
+                        <button type="button" class="btn-close shadow-none btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+
+
+            {% if 'success' in get_flashed_messages() %}
+            <div class="position-fixed top-0 toastae start-50 translate-middle-x p-3" style="z-index: 11">
+                <div id="liveToast" class="toast bg-success bg-opacity-75 hide" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body ms-auto text-white">
+                            Booking Saved Successfully !
+                        </div>
+                        <button type="button" class="btn-close shadow-none btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+
+
+
+        <!-- dhsuyfbwqqizyonx -->
+
+        <div class="container flex-fill d-flex flex-column my-2">
+
+
+            <div class="my-5 row justify-content-between align-items-center">
+                <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline flex-grow-1 flex-md-grow-0 col-md-4">
+                    All Spaces
+                </h3>
+                <div class="col-md-4">
+                    <input type="text" name="search" id="search" class="form-control shadow-none border-0 border-primary border-top-0 border-end-0 border-start-0 border-bottom rounded-0" placeholder="Search Space">
+                </div>
+            </div>
+
+            <form action="bookspace" method="get" id="bookspaceform"></form>
+
+            <div class="row justify-content-start mb-3 mt-2">
+
+
+
+                                {% if data %}
+                                {% for i in data %}
+                                <div class="col-md-4 searchdiv">
+                                    <div class="card h-100 d-flex flex-column justify-content-between border-primary">
+                                        <img src="../static/docs/{{i[9]}}" class="card-img-top bg-dark" alt="" style="object-fit: cover; height: 40vh;">
+
+                                        <div class="card-body d-flex flex-column">
+
+                                            <h4 class="card-title text-dark mx-2 mt-3 text-capitalize searchterm">{{i[8]}}</h4>
+
+                                            <span class="ms-2">
+                                                {% for i in range(i[10] | int) %}
+                                                <i class='fa-solid fa-star text-warning'></i>
+                                                {% endfor %}
+                                                {% if i[10] == 0 %}
+                                                <span class="text=small text-muted">(Ratings not available)</span>
+                                                {% endif %}
+                                            </span>
+
+                                            <h6 class="card-title text-dark mx-2 mt-4 text-capitalize"> Type: {{i[2]}}</h6>
+
+                                            <h6 class="card-title text-dark mx-2">Size: {{i[3]}}</h6>
+
+                                            <h6 class="card-title text-dark mx-2">Slot No: {{i[4]}}</h6>
+
+
+
+                                            <div class="flex-grow-1"></div>
+
+                                            <div class="form-group text-end">
+                                                <button class="btn btn-success btn-sm book text-white shadow-none" name="butbook" form="bookspaceform"  value="{{ i[1] }}">
+                                                    Book Space
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                </div>
+                            </div>
+                                    {% endfor %}
+
+                                    {% else %}
+                                    <h4 class="text-center mt-5">No Spaces Available</h4>
+                                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+
+
+    <script>
+        $(function() {
+            debugger
+
+            $("#search").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+
+                $(".searchdiv").filter(function () {
+                    var text = $(this).find(".searchterm").text().toLowerCase();
+                    $(this).toggle(text.indexOf(value) > -1);
+                });
+            });
+
+            $("#spacestable").DataTable({
+                lengthMenu: [
+                    [5, 10, 25, 50, -1],
+                    [5, 10, 25, 50, 'All'],
+                ],
+            });
+
+            $('.toast').toast('show');
+
+
+
+
+            $("input,textarea,select").on("keydown change", function() {
+                $(this).removeClass("is-invalid")
+            })
+
+            $("#reset").on("click", function() {
+                $("input,textarea,select").removeClass("is-invalid")
+            })
+
+        })
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWASTH PARKING - Admin</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.css" />
+    <style>
+        .form-control {
+            box-shadow: none !important;
+        }
+
+        .form-select {
+            box-shadow: none !important;
+        }
+
+        .pagination .page-link {
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex flex-column bg-white min-vh-100">
+
+
+    <nav class="navbar navbar-expand-lg bg-primary border-primary -emphasis border-bottom">
+        <div class="container-fluid mx-5">
+          <a class="navbar-brand text-white fw-bold fs-5" href="#">
+            <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+          <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars text-white"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" aria-current="page" href="addspace">
+                  Add Space</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" aria-current="page" href="allspaces">
+                  All Spaces</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" aria-current="page" href="allbookings">
+                  All Bookings</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" aria-current="page" href="allusers">
+                  All users</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold text-decoration-underline link-offset-2 active" aria-current="page" href="searchuser">
+                  Search User</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" href="alogout">
+                  Logout</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+        {% if error %}
+        <div class="position-fixed top-0 toastae start-50 translate-middle-x p-3" style="z-index: 11">
+            <div id="liveToast" class="toast bg-danger bg-opacity-75 hide" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body ms-auto text-white">
+                        {{ error }}
+                    </div>
+                    <button type="button" class="btn-close shadow-none btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="container flex-fill d-flex flex-column my-2">
+
+            <div class="my-5">
+                <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline flex-grow-1 flex-md-grow-0">
+                    Search User by Booking ID
+                </h3>
+            </div>
+
+            <div class="row justify-content-center mb-3 mt-2">
+                <div class="col-md-12">
+                    <form method="post" id="searchForm">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text border-primary" id="basic-bookingid"><i class="fa-solid fa-search"></i></span>
+                                    <input type="text" name="bookingid" id="bookingid" class="form-control shadow-none border-primary" placeholder="Enter Booking ID" aria-label="Booking ID" aria-describedby="basic-bookingid">
+                                    <div class="invalid-tooltip rounded-3">
+                                        * Enter Booking ID
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary w-100">Search</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            {% if user_data %}
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-12">
+                    <div class="card border-primary shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">User Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <div class="text-center">
+                                        {% if user_data[8] %}
+                                        <img src="/static/docs/{{ user_data[8] }}" class="img-fluid rounded" style="max-height: 200px;" alt="User Image">
+                                        {% else %}
+                                        <img src="/static/images/user.png" class="img-fluid rounded" style="max-height: 200px;" alt="Default User Image">
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <table class="table table-bordered">
+                                        <tbody>
+                                            <tr>
+                                                <th class="bg-light">Name</th>
+                                                <td>{{ user_data[2] }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th class="bg-light">Email</th>
+                                                <td>{{ user_data[3] }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th class="bg-light">Phone</th>
+                                                <td>{{ user_data[5] }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th class="bg-light">Number Type</th>
+                                                <td>{{ user_data[6] }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th class="bg-light">Number</th>
+                                                <td>{{ user_data[7] }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if booking_data %}
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-12">
+                    <div class="card border-primary shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Booking Details</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <th class="bg-light">Booking ID</th>
+                                        <td>{{ booking_data[1] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Space Type</th>
+                                        <td>{{ booking_data[4] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Size</th>
+                                        <td>{{ booking_data[5] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Status</th>
+                                        <td>{{ booking_data[10] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Start Time</th>
+                                        <td>{{ booking_data[11] }}</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-light">Payment Status</th>
+                                        <td>{{ booking_data[15] }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(function() {
+            $('.toast').toast('show');
+
+            $("#searchForm").on("submit", function(e) {
+                var bookingid = $("#bookingid").val();
+
+                if (bookingid == "") {
+                    $("#bookingid").addClass("is-invalid");
+                    e.preventDefault();
+                } else {
+                    $("#bookingid").removeClass("is-invalid");
+                }
+            });
+
+            $("input").on("keydown change", function() {
+                $(this).removeClass("is-invalid");
+            });
+        });
+    </script>
+</body>
+
+</html>

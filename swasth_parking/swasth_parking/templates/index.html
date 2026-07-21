@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+
+    <style>
+        /* Custom styles for carousel buttons */
+        .carousel-control-prev, .carousel-control-next {
+            background-color: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.8;
+            border: 2px solid white;
+        }
+
+        .carousel-control-prev {
+            left: 20px;
+        }
+
+        .carousel-control-next {
+            right: 20px;
+        }
+
+        .carousel-control-prev:hover, .carousel-control-next:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            opacity: 1;
+        }
+
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Custom styles for carousel indicators */
+        .carousel-indicators {
+            bottom: 20px;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            margin: 0 5px;
+        }
+
+        .carousel-indicators button.active {
+            background-color: white;
+            width: 14px;
+            height: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="d-flex flex-column bg-white min-vh-100">
+
+        <nav class="navbar navbar-expand-lg bg-primary accordion border-bottom border-primary-subtle">
+            <div class="container-fluid">
+                <a class="navbar-brand text-light fw-bold fs-5 text-shadow" href="#">
+                    <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+                <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars text-white"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-decoration-underline link-offset-2 active text-light fw-bold text-shadow" aria-current="page" href="/">  Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light fw-bold text-shadow" aria-current="page" href="alogin">  Admin</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light fw-bold text-shadow" aria-current="page" href="ulogin">  User</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid gx-0 flex-fill d-flex flex-column">
+            <!-- Carousel -->
+            <div id="parkingCarousel" class="carousel slide" data-bs-ride="carousel">
+                <!-- Indicators/dots -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#parkingCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#parkingCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#parkingCarousel" data-bs-slide-to="2"></button>
+                </div>
+
+                <!-- The slideshow/carousel -->
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="/static/images/home.jpg" class="d-block w-100" style="height: 60vh; object-fit: cover;" alt="Parking Home">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/static/images/slider2.jpg" class="d-block w-100" style="height: 60vh; object-fit: cover;" alt="Parking Slider 2">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/static/images/slider3.jpg" class="d-block w-100" style="height: 60vh; object-fit: cover;" alt="Parking Slider 3">
+                    </div>
+                </div>
+
+                <!-- Left and right controls/icons -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#parkingCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#parkingCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+
+            <!-- Related Text Section -->
+            <div class="container my-5">
+                <div class="row">
+                    <div class="col-md-12 text-center mb-4">
+                        <h2 class="text-primary">Welcome to SWASTH PARKING</h2>
+                        <p class="lead">The smart solution for all your parking needs</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="fa-solid fa-car-side text-primary fa-3x mb-3"></i>
+                                <h4 class="card-title">Easy Parking</h4>
+                                <p class="card-text">Find and book parking spaces with just a few clicks. No more driving around looking for parking spots.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="fa-solid fa-clock text-primary fa-3x mb-3"></i>
+                                <h4 class="card-title">Save Time</h4>
+                                <p class="card-text">Reserve your parking spot in advance and save valuable time. Efficient and hassle-free parking experience.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 border-primary shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="fa-solid fa-shield-alt text-primary fa-3x mb-3"></i>
+                                <h4 class="card-title">Secure Parking</h4>
+                                <p class="card-text">All our parking spaces are monitored and secure. Park with peace of mind knowing your vehicle is safe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="/static/js/jquery.js"></script>
+    <script src="/static/js/bootstrap.js"></script>
+</body>
+
+</html>

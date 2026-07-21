@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWASTH PARKING - Book Space</title>
+  <link rel="stylesheet" href="/static/css/bootstrap.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.css" />
+</head>
+
+<body>
+
+  <div class="d-flex flex-column bg-white min-vh-100">
+
+    <nav class="navbar navbar-expand-lg bg-primary border-primary border-bottom">
+      <div class="container-fluid mx-5">
+        <a class="navbar-brand text-white fw-bold fs-4" href="#">
+          <i class="fa-solid fa-square-parking"></i> SWASTH PARKING</a>
+        <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars text-white"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="profile">Profile</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="spaces">Spaces</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="bookings">Bookings</a></li>
+            <li class="nav-item"><a class="nav-link text-white fw-bold" href="ulogout">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container flex-fill d-flex flex-column my-2">
+      <div class="my-5">
+        <h3 class="text-primary-emphasis link-offset-1 text-decoration-underline">Book Space</h3>
+      </div>
+
+      <div class="row justify-content-center mb-3 mt-2">
+        <div class="col-md-12">
+
+          <form action="savebooking" method="post" id="savebookingform" autocomplete="off">
+
+            <input type="hidden" name="spaceid" id="spaceid" value="{{data[0][1]}}">
+            <input type="hidden" name="duration" id="duration" value="{{data[0][5]}}">
+
+            <div class="row justify-content-around gy-4 gx-5">
+
+              <div class="col-md-6 position-relative">
+                <label for="number" class="form-label text-capitalize">{{session['usertype']}}:</label>
+                <input type="text" name="number" id="number" class="form-control shadow-none border-primary-subtle"
+                  value="{{session['usernumber']}}" readonly>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="name" class="form-label">Name:</label>
+                <input type="text" name="name" id="name" class="form-control shadow-none border-primary-subtle"
+                  value="{{session['username']}}" readonly>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="type" class="form-label">Type:</label>
+                <input type="text" name="type" id="type" class="form-control shadow-none border-primary-subtle"
+                  value="{{data[0][2]}}" readonly>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="size" class="form-label">Size:</label>
+                <input type="text" name="size" id="size" class="form-control shadow-none border-primary-subtle"
+                  value="{{data[0][3]}}" readonly>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="starttime" class="form-label">Booking Start Time:</label>
+                <input type="text" name="starttime" id="starttime"
+                  class="form-control shadow-none border-primary-subtle bg-light" readonly>
+              </div>
+
+              <div class="col-md-6 position-relative">
+                <label for="location" class="form-label">Location:</label>
+                <input type="text" name="location" id="location" class="form-control shadow-none border-primary-subtle"
+                  value="{{data[0][8]}}" readonly>
+              </div>
+
+              <div class="col-md-6 mt-5">
+                <a href="spaces" class="btn btn-secondary shadow-none w-100">Cancel</a>
+              </div>
+
+              <div class="col-md-6 mt-5">
+                <button type="submit" class="btn btn-primary shadow-none w-100">Confirm Booking</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/jquery.js"></script>
+  <script src="/static/js/bootstrap.js"></script>
+
+  <script>
+    $(function () {
+      // Logic to auto-fill current time
+      function updateTime() {
+        let now = new Date();
+        let hh = String(now.getHours()).padStart(2, '0');
+        let mm = String(now.getMinutes()).padStart(2, '0');
+        $('#starttime').val(hh + ':' + mm);
+      }
+      updateTime();
+      setInterval(updateTime, 60000); // Update every minute
+
+      // Form Validation
+      $("#savebookingform").on("submit", function (e) {
+        let isValid = true;
+
+        // Check if values exist (since they are readonly, we just ensure they aren't empty)
+        let fields = ["#number", "#name", "#type", "#size", "#spaceid", "#duration"];
+
+        fields.forEach(function(field) {
+          if ($(field).val() === "") {
+            $(field).addClass("is-invalid");
+            isValid = false;
+          } else {
+            $(field).removeClass("is-invalid");
+          }
+        });
+
+        if (!isValid) {
+          e.preventDefault();
+          alert("Some required booking data is missing. Please refresh and try again.");
+        }
+      });
+
+      // Remove invalid class on change
+      $("input").on("keydown change", function () {
+        $(this).removeClass("is-invalid");
+      });
+    });
+  </script>
+</body>
+</html>
